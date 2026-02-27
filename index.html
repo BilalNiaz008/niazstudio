@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niaz Studio - Game Development Studio</title>
+
+    <style>
+/* ============================================
+   Niaz Studio - Gaming Theme
+   Dark Mode with Violet/Cyan Accents
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7c3aed;
+    --primary-dark: #5b21b6;
+    --primary-light: #a78bfa;
+    --accent: #06b6d4;
+    --accent-light: #22d3ee;
+    --bg: #0f0f1a;
+    --bg-alt: #161628;
+    --card: #1e1e32;
+    --text: #f0f0f5;
+    --text-muted: #9ca3b0;
+    --border: #2a2a45;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --radius: 20px;
+    --radius-lg: 28px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background: var(--bg);
+}
+
+/* ========== Navigation ========== */
+#navbar,
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--card);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid var(--border);
+}
+
+#navbar.scrolled,
+nav.scrolled {
+    box-shadow: var(--shadow-lg);
+    padding: 0.6rem 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* Mobile menu */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+}
+
+.hamburger {
+    width: 24px;
+    height: 2.5px;
+    background: var(--text);
+    margin: 4px 0;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.mobile-menu-toggle.active .hamburger:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.mobile-menu-toggle.active .hamburger:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active .hamburger:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--card);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.35s ease;
+    z-index: 999;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    text-align: center;
+}
+
+.mobile-nav-links li {
+    margin: 1.25rem 0;
+}
+
+.mobile-nav-links a {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.mobile-nav-links a:hover {
+    color: var(--primary);
+}
+
+/* ========== Hero ========== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 40%, #0f172a 100%);
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z' fill='%237c3aed' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.8;
+}
+
+.floating-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Glowing orb */
+.shape-1 {
+    width: 80px; height: 80px; top: 18%; left: 12%;
+    background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(6px);
+    animation: float1 18s ease-in-out infinite;
+}
+/* Hollow ring */
+.shape-2 {
+    width: 100px; height: 100px; top: 55%; right: 10%;
+    background: transparent;
+    border: 2px solid rgba(6,182,212,0.2);
+    border-radius: 50%;
+    animation: float2 22s ease-in-out infinite reverse, pulse 4s ease-in-out infinite;
+}
+/* Diamond */
+.shape-3 {
+    width: 40px; height: 40px; top: 35%; right: 22%;
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.15));
+    border-radius: 4px;
+    transform: rotate(45deg);
+    animation: float3 16s ease-in-out infinite;
+}
+/* Cyan glow blob */
+.shape-4 {
+    width: 120px; height: 120px; bottom: 20%; left: 15%;
+    background: radial-gradient(circle, rgba(6,182,212,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(10px);
+    animation: float4 20s ease-in-out infinite;
+}
+/* Small dot cluster */
+.shape-5 {
+    width: 8px; height: 8px; top: 12%; right: 38%;
+    background: rgba(167,139,250,0.5);
+    border-radius: 50%;
+    box-shadow:
+        18px 12px 0 rgba(6,182,212,0.4),
+        -10px 22px 0 rgba(124,58,237,0.35),
+        28px -8px 0 rgba(167,139,250,0.3);
+    animation: float5 14s ease-in-out infinite reverse;
+}
+/* Hexagon-ish shape */
+.shape-6 {
+    width: 70px; height: 70px; bottom: 12%; right: 8%;
+    background: transparent;
+    border: 1.5px solid rgba(124,58,237,0.18);
+    border-radius: 12px;
+    transform: rotate(30deg);
+    animation: float6 24s ease-in-out infinite, pulse 5s ease-in-out infinite 1s;
+}
+/* Extra: large soft purple glow */
+.shape-7 {
+    position: absolute;
+    width: 200px; height: 200px; top: 60%; left: 5%;
+    background: radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(20px);
+    animation: float2 28s ease-in-out infinite;
+}
+/* Extra: cyan ring */
+.shape-8 {
+    position: absolute;
+    width: 50px; height: 50px; top: 8%; right: 18%;
+    background: transparent;
+    border: 1.5px solid rgba(6,182,212,0.15);
+    border-radius: 50%;
+    animation: float3 20s ease-in-out infinite reverse, pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes float1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(15px, -25px); }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-20px, 15px) scale(1.05); }
+}
+
+@keyframes float3 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-10px, -20px); }
+}
+
+@keyframes float4 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(20px, -10px) rotate(5deg); }
+}
+
+@keyframes float5 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(10px, -15px); }
+}
+
+@keyframes float6 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-15px, 10px); }
+}
+
+.hero-content {
+    text-align: center;
+    color: #fff;
+    z-index: 2;
+    position: relative;
+    max-width: 720px;
+    padding: 0 1.5rem;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    margin-bottom: 1.25rem;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero .subtitle {
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.8s ease 0.35s forwards;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2.25rem;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.8s ease 0.5s forwards;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(124, 58, 237, 0.5);
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+@keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 44px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.scroll-indicator::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    animation: scrollDot 2s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(16px); opacity: 0; }
+}
+
+/* ========== Sections ========== */
+section {
+    padding: 5rem 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+/* ========== Section cards (About, Services, Contact) ========== */
+.section-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    padding: 3rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.section-card:hover {
+    box-shadow: 0 25px 70px rgba(124, 58, 237, 0.15), 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== About ========== */
+.about {
+    background: var(--bg-alt);
+    position: relative;
+}
+
+.about .container {
+    position: relative;
+    z-index: 1;
+}
+
+.about-card.section-card {
+    padding: 3.5rem;
+}
+
+.about-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.about .section-title {
+    margin-bottom: 2.5rem;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 4rem;
+    align-items: center;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+}
+
+.about-image {
+    width: 100%;
+    height: 380px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 8px 25px rgba(124, 58, 237, 0.1);
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+.about-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to top, rgba(15,15,26,0.4), transparent);
+    pointer-events: none;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.about-text h3 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.about-lead {
+    font-size: 1.1rem;
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+.about-text p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+}
+
+.about-highlight {
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--primary);
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+.skills-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0;
+}
+
+.skill-tag {
+    padding: 0.5rem 1rem;
+    background: var(--bg-alt);
+    color: var(--primary);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+.skill-tag:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+/* ========== Portfolio / Services ========== */
+.portfolio {
+    background: var(--bg-alt);
+}
+
+.services-card.section-card {
+    padding: 3.5rem;
+    margin-bottom: 0;
+}
+
+.services-card .section-title {
+    margin-bottom: 2.5rem;
+}
+
+.portfolio {
+    padding-bottom: 6rem;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-top: 0;
+}
+
+.portfolio-item {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 4px 18px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    transform: translateY(20px);
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-item.animate {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 55px rgba(124, 58, 237, 0.2), 0 10px 28px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary);
+}
+
+/* Image - card ke andar, upar wala hissa */
+.portfolio-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: var(--bg-alt);
+    flex-shrink: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
+}
+
+.portfolio-item:hover .portfolio-image img {
+    transform: scale(1.05);
+}
+
+/* Text - same card ke andar, image ke neeche */
+.portfolio-content {
+    padding: 1.75rem 1.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    flex: 1;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.portfolio-content h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.65rem;
+    line-height: 1.3;
+}
+
+.portfolio-content p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+}
+
+.portfolio-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tech-tag {
+    padding: 0.4rem 0.85rem;
+    background: var(--bg-alt);
+    color: var(--primary);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+.tech-tag:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ========== Privacy ========== */
+.privacy {
+    padding: 5rem 0;
+    background: linear-gradient(180deg, var(--bg) 0%, #12122a 50%, var(--bg) 100%);
+    position: relative;
+}
+
+.privacy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M20 0v40M0 20h40' stroke='%237c3aed' stroke-opacity='0.05' stroke-width='0.5'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+.privacy .container {
+    position: relative;
+    z-index: 1;
+}
+
+.privacy-card {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3.5rem 4rem;
+}
+
+.privacy-card .section-title {
+    margin-bottom: 2.5rem;
+    font-size: 1.85rem;
+    color: var(--text);
+    text-align: center;
+}
+
+.privacy-card .section-title::after {
+    margin-top: 0.75rem;
+}
+
+.privacy-card p {
+    font-size: 1.06rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 1.35rem;
+}
+
+.privacy-card p:last-of-type {
+    margin-bottom: 0;
+}
+
+.privacy-card strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.privacy-card a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--primary);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.privacy-card a:hover {
+    color: var(--primary-dark);
+    border-bottom-color: var(--primary-dark);
+}
+
+/* ========== Contact ========== */
+.contact {
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 50%, #0f172a 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-floating-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Glowing orb */
+.contact-shape-1 {
+    position: absolute;
+    width: 90px; height: 90px; top: 15%; left: 10%;
+    background: radial-gradient(circle, rgba(6,182,212,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(8px);
+    animation: float1 20s ease-in-out infinite;
+}
+/* Hollow ring */
+.contact-shape-2 {
+    position: absolute;
+    width: 80px; height: 80px; top: 60%; right: 15%;
+    background: transparent;
+    border: 2px solid rgba(124,58,237,0.18);
+    border-radius: 50%;
+    animation: float2 24s ease-in-out infinite reverse, pulse 4.5s ease-in-out infinite;
+}
+/* Diamond */
+.contact-shape-3 {
+    position: absolute;
+    width: 35px; height: 35px; top: 28%; right: 25%;
+    background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(124,58,237,0.15));
+    border-radius: 4px;
+    transform: rotate(45deg);
+    animation: float3 18s ease-in-out infinite;
+}
+/* Purple glow blob */
+.contact-shape-4 {
+    position: absolute;
+    width: 140px; height: 140px; bottom: 22%; left: 18%;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(14px);
+    animation: float4 22s ease-in-out infinite;
+}
+/* Dot cluster */
+.contact-shape-5 {
+    position: absolute;
+    width: 6px; height: 6px; top: 10%; right: 42%;
+    background: rgba(6,182,212,0.45);
+    border-radius: 50%;
+    box-shadow:
+        14px 10px 0 rgba(124,58,237,0.35),
+        -8px 18px 0 rgba(6,182,212,0.3),
+        22px -6px 0 rgba(167,139,250,0.3);
+    animation: float5 16s ease-in-out infinite reverse;
+}
+/* Rotated square outline */
+.contact-shape-6 {
+    position: absolute;
+    width: 60px; height: 60px; bottom: 15%; right: 10%;
+    background: transparent;
+    border: 1.5px solid rgba(6,182,212,0.15);
+    border-radius: 10px;
+    transform: rotate(30deg);
+    animation: float6 26s ease-in-out infinite, pulse 5s ease-in-out infinite 2s;
+}
+
+.contact-card.section-card {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 3rem;
+    border-left-color: var(--accent);
+    background: var(--card);
+}
+
+.contact-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 100%;
+    margin: 0;
+}
+
+.contact .section-title {
+    color: var(--text);
+    margin-bottom: 0.75rem;
+}
+
+.contact .section-title::after {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.contact-content > p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.contact-form {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 0;
+    text-align: left;
+    background: var(--bg-alt);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--card);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+.submit-btn {
+    padding: 1rem 2.5rem;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 0.25rem;
+    font-family: inherit;
+}
+
+.submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+}
+
+/* ========== Footer ========== */
+.footer {
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 2.5rem 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.footer-left p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-right {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-right a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.footer-right a:hover {
+    color: #fff;
+}
+
+/* ========== Animations ========== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.6s ease;
+}
+
+.slide-in-left.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.6s ease;
+}
+
+.slide-in-right.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .about-image {
+        max-height: 340px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-card {
+        padding: 2rem;
+    }
+
+    .about-card.section-card,
+    .services-card.section-card {
+        padding: 2rem;
+    }
+
+    .contact-card.section-card {
+        padding: 2rem;
+    }
+
+    .about-text h3 {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 85vh;
+        padding-top: 70px;
+    }
+
+    .section-title {
+        margin-bottom: 2rem;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 3.5rem 0;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .privacy-card {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-card {
+        padding: 1.5rem;
+    }
+
+    .nav-container {
+        padding: 0 1rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero .subtitle {
+        font-size: 1rem;
+    }
+
+    .about-text h3 {
+        font-size: 1.5rem;
+    }
+}
+    </style>
+
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">NIAZ STUDIO</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Services</a></li>
+                <li><a href="Privacy.html">Privacy Policy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <div class="hamburger"></div>
+                <div class="hamburger"></div>
+                <div class="hamburger"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+    <ul class="mobile-nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="Privacy.html">Privacy Policy</a></li>
+    </ul>
+</div>
+
+
+    <section id="home" class="hero">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+            <div class="shape shape-6"></div>
+            <div class="shape-7"></div>
+            <div class="shape-8"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Crafting Immersive Worlds & Unforgettable Gameplay</h1>
+            <p class="subtitle">
+            Niaz Studio is an indie game development studio passionate about building
+            visually stunning, mechanically deep, and endlessly replayable games for mobile and PC.
+            </p>
+            <a href="#portfolio" class="cta-button">Explore Our Work</a>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView()"></div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-card about-card">
+                <p class="about-badge fade-in">Who We Are</p>
+                <h2 class="section-title fade-in">About Niaz Studio</h2>
+                <div class="about-content">
+                <div class="about-image slide-in-left">
+                    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/dbc9ca38812177.5d8e43360a9fc.png" alt="Niaz Studio - Game Development">
+                </div>
+                <div class="about-text slide-in-right">
+                    <h3>Where Ideas Become Playable</h3>
+                    <p class="about-lead">Niaz Studio is an indie game development team driven by creativity, precision, and a love for great gameplay.</p>
+                    <p>We design and develop mobile and PC games with a focus on polished mechanics, captivating visuals, and player-first experiences. Every project we take on is built to entertain, challenge, and keep players coming back.</p>
+                    <p class="about-highlight">Our mission: create games that players remember long after they put them down.</p>
+                    <p class="skills-label">Our Expertise</p>
+                    <div class="skills">
+                        <span class="skill-tag">Game Design</span>
+                        <span class="skill-tag">Unity / Unreal</span>
+                        <span class="skill-tag">2D & 3D Art</span>
+                        <span class="skill-tag">UI/UX Design</span>
+                        <span class="skill-tag">QA & Optimization</span>
+                        <span class="skill-tag">Cross-Platform</span>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-card services-card">
+                <h2 class="section-title fade-in">What We Do</h2>
+                <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img style="width:100%;" src="https://developer.android.com/static/studio/images/test/test-results-in-android-studio.png?hl=es-419" alt="Game Design">
+                    </div>
+                    <div class="portfolio-content">
+                        <h4>Game Design</h4>
+                        <p>Crafting core mechanics, level progression, and player journeys from initial concept through final release.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img style="width:100%;" src="https://webneel.com/daily/sites/default/files/images/daily/09-2019/game-character-design-digital-art-fighter-johannes3.preview.jpg" alt="Game Development">
+                    </div>
+                    <div class="portfolio-content">
+                        <h4>Development</h4>
+                        <p>Engineering performant games with Unity and Unreal Engine for Android, iOS, PC, and cross-platform deployment.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img style="width:100%;" src="https://docs.unity3d.com/2020.1/Documentation/uploads/Main/Editor-Breakdown.png" alt="Art and UI Design">
+                    </div>
+                    <div class="portfolio-content">
+                        <h4>Art & UI/UX</h4>
+                        <p>Designing striking visuals, fluid interfaces, and atmospheric environments that pull players into the world.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img style="width:100%;" src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/b8f5fd91712119.5e392e13184b9.jpg" alt="Testing and QA">
+                    </div>
+                    <div class="portfolio-content">
+                        <h4>QA & Optimization</h4>
+                        <p>Rigorous testing, profiling, and performance tuning to ensure smooth gameplay across every device and platform.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<section id="privacy" class="privacy">
+    <div class="container">
+        <div class="privacy-card fade-in">
+            <h2 class="section-title">Privacy & Data Policy</h2>
+            <p>
+                At <strong>Niaz Studio</strong>, we deeply respect our players' privacy and are fully committed to protecting personal information.
+            </p>
+            <p>
+                We do not collect, store, or misuse any personal data. Our practices are designed with complete transparency and security in mind.
+            </p>
+            <p>
+                Player trust is our top priority. We ensure a safe, secure, and enjoyable experience for everyone who plays our games or visits our site.
+            </p>
+        </div>
+    </div>
+</section>
+
+    <section id="contact" class="contact">
+        <div class="contact-floating-shapes">
+            <div class="contact-shape contact-shape-1"></div>
+            <div class="contact-shape contact-shape-2"></div>
+            <div class="contact-shape contact-shape-3"></div>
+            <div class="contact-shape contact-shape-4"></div>
+            <div class="contact-shape contact-shape-5"></div>
+            <div class="contact-shape contact-shape-6"></div>
+        </div>
+        <div class="container">
+            <div class="section-card contact-card">
+                <div class="contact-content">
+                    <h2 class="section-title fade-in">Get in Touch</h2>
+                    <p class="fade-in">Have a game idea, want to collaborate, or just curious about what we do? Drop us a message and let's talk.</p>
+                    <form class="contact-form fade-in">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Phone Number</label>
+                        <input type="tel" id="subject" name="subject" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tell Us About Your Project</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Describe your game idea or project requirements..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2026 Niaz Studio. All rights reserved. contact@niazstudio.com</p>
+                </div>
+                <div class="footer-right">
+                    <a href="Privacy.html">Privacy Policy</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="app.js"></script>
+</body>
+</html>
